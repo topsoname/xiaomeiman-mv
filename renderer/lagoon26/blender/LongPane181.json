@@ -1,0 +1,18 @@
+{
+  "records": 1041,
+  "frames": [
+    11830,
+    12090
+  ],
+  "samples": 4,
+  "source": "ff2cfba336e3f05964dc7039a401809018a75c143238664aaa624fe71b3f9b79",
+  "model": "3c1117b23a6708d05d4ac990fd64047ccf981a282ec26bcf0d7310f989944385",
+  "table": "e58caf565c79f6c0b49ab72b283142f45d9179a20894c8599ca6530a4efa8d37",
+  "parameters": [
+    0.821,
+    -2.663,
+    -30.45
+  ],
+  "camera": 2.2796109622191807e-07,
+  "clearance": 0.0869238406047225
+}

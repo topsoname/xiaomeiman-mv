@@ -1,0 +1,265 @@
+"""A model sheet for the front and rear seats of the collar and the V sign.
+The two eyelines stay on the same mark. The shoulder swings past the hand
+while the wrist falls in front of the short sleeve, then the tie catches up."""
+from paper import *
+from arcface import ops
+from indicate import xy,turn
+from cmath import phase
+import afterglint as shot
+PEN=0xff152748
+IVORY=0xfffdf2e2
+BONE=0xfffcf2e4
+KNOT=0xfffe5238
+EDGE=0xfff8d8bf
+FIRST=189.291667
+LAST=189.830
+CUT=189.587
+OPEN=189.507
+NEXT=189.693
+def knots(a,b,u):
+ m,x=ops(a);n,y=ops(b)
+ if m!=n:raise ValueError((a,b))
+ return m,x+(y-x)*u
+def line(m,p):
+ q=p.ravel().tolist()
+ return shape(*[q[j:j+n]for j,n in m])
+def layer(v,u,n=PEN):
+ def pen(a,b,c=n,w=0.,lift=0.,sway=0.,f=u,strength=1.):
+  if strength<.001:return
+  m,q=knots(a,b,f)
+  if lift:q[:,1]+=lift*sin(pi*f)
+  if sway:q[:,0]+=sway*sin(pi*f)
+  p=line(m,q)
+  if c is not None:v.path(p,c,0.,strength)
+  if w:v.path(p,n,w,strength)
+  return p
+ return pen
+def sign(v,u):
+ k=layer(v,u)
+ # The V closes by flexing first at the proximal and then the distal knuckle.
+ k('M185 1081 C244 1005 252 947 268 856 Q231 801 223 775 Q217 756 233 749 Q231 738 253 711 Q178 604 161 585 C144 564 168 550 184 565 Q238 615 285 683 Q290 687 295 683 Q270 575 239 531 C230 509 251 507 266 522 Q296 553 322 640 Q338 684 359 718 Q389 740 389 758 Q397 816 379 843 Q355 859 317 1081 L328 1271 L132 1279 Z',
+  'M237 1081 C265 963 264 901 276 859 Q241 832 224 795 Q218 767 227 747 Q229 738 238 718 Q194 659 202 620 C207 605 223 601 238 612 Q249 619 284 652 Q294 662 298 658 Q271 606 270 591 C270 577 282 574 299 581 Q326 592 354 632 Q376 673 381 717 Q396 745 393 757 Q395 822 373 847 Q343 876 351 1081 L360 1271 L212 1279 Z',BONE,4.4)
+ k('M236 745 Q248 698 274 701 Q291 703 317 725 L338 770 C341 783 325 789 315 781 L268 753 Z',
+  'M229 760 Q231 701 272 701 Q285 700 316 717 L342 765 C345 779 323 783 315 778 L267 752 Z',BONE)
+ k('M235 745 Q247 698 274 701 Q290 703 318 725 L338 770 C342 788 320 790 307 776 Q272 742 238 755 C271 739 300 768 315 777 Q333 787 336 771 L315 727 Q280 702 268 704 Q247 712 235 745 Z',
+  'M229 760 Q231 701 272 700 Q286 699 316 717 L342 765 C345 779 328 788 308 777 Q274 742 229 754 C267 737 282 763 316 775 Q338 783 338 764 L313 720 Q287 703 265 704 Q239 710 229 760 Z')
+ k('M233 757 Q270 728 279 739 Q303 747 311 759 Q338 797 322 802 Q299 796 263 774 Q244 786 226 784 Z',
+  'M224 767 Q249 724 282 735 Q300 741 314 754 Q346 787 325 794 Q298 807 254 772 Q248 772 224 778 Z',BONE)
+ k('M236 755 Q271 728 278 734 Q301 744 310 753 Q343 796 326 802 Q313 811 284 789 Q277 795 256 809 Q268 798 272 783 Q264 781 245 785 Q263 782 268 775 L262 769 C275 773 315 807 325 798 Q336 794 307 756 Q275 732 265 740 Z',
+  'M226 758 Q238 735 271 732 Q296 736 316 753 Q343 775 332 790 Q317 804 282 787 Q276 799 256 808 Q271 794 270 778 Q255 777 241 780 Q252 776 259 772 L252 766 C273 774 311 803 328 788 Q338 780 313 756 Q285 731 260 738 Z')
+ k('M384 746 Q353 706 339 716 Q328 722 311 726 Q296 736 321 751 Q346 761 366 754 Z',
+  'M387 742 Q367 697 343 706 Q332 708 307 721 Q286 736 312 750 Q347 770 371 754 Z',BONE)
+ k('M362 722 Q347 712 339 718 Q307 728 308 733 Q310 758 356 753 L349 758 Q354 770 372 778 Q356 776 337 761 Q322 759 310 748 Q296 727 313 724 L340 713 Q350 709 362 722 Z',
+  'M383 720 Q369 700 349 707 Q310 719 305 726 Q299 751 362 751 L349 758 Q360 767 374 774 Q357 774 340 760 Q320 760 306 748 Q291 728 310 717 L345 704 Q367 697 383 720 Z')
+ k('M313 734 Q335 756 344 731 Q339 760 313 734 Z','M312 728 Q331 751 343 724 Q337 752 312 728 Z')
+ k('M300 799 Q335 817 342 856 Q333 822 300 799 Z','M290 795 Q331 807 346 843 Q329 818 290 795 Z')
+ k('M265 853 L289 883 L267 867 Z','M269 847 L295 879 L272 861 Z')
+ k('M351 865 Q344 886 325 888 Q342 883 351 865 Z','M355 863 Q344 883 329 883 Q346 880 355 863 Z')
+ k('M294 688 Q306 679 310 677 Q302 690 281 687 Z','M302 661 Q307 656 313 645 Q309 660 289 662 Z')
+
+def bow(v,u,t):
+ k=layer(v,u)
+ # Cloth follows the knot. Its tips are the last to lift into the wind.
+ f=sc(t-.05*sin(pi*t))
+ k('M614 1059 Q762 1240 892 1082 C999 976 1075 941 1157 969 C1082 1000 1084 1071 999 1126 Q943 1166 842 1183 C771 1186 705 1167 594 1071 Z',
+  'M795 979 Q865 947 997 943 C1055 862 1126 773 1249 794 C1159 799 1175 899 1118 931 Q1038 954 978 996 C943 1032 884 1024 795 1002 Z',KNOT,4.6,lift=17.,f=f)
+ # Path origin is in the knot, even when the tip runs out of the frame.
+ k('M620 1052 Q716 1061 759 1109 C832 1188 907 1188 996 1166 C1083 1113 1128 1105 1192 1176 C1096 1090 1002 1181 913 1206 Q785 1249 610 1064 Z',
+  'M804 988 Q856 1018 918 1056 C1012 1008 1110 950 1154 979 C1176 985 1190 996 1206 1023 C1117 974 1076 1072 968 1118 Q899 1104 787 1002 Z',KNOT,4.1,lift=31.,f=f)
+ k('M610 1031 Q643 1096 675 1165 L658 1216 L546 1216 Q556 1080 610 1031 Z',
+  'M765 981 Q829 1037 946 1122 L941 1191 L849 1178 Q732 1027 765 981 Z',KNOT,4.2)
+ k('M593 1041 Q622 1062 633 1101 Q624 1084 593 1041 Z','M771 985 Q778 1016 813 1055 Q799 1036 771 985 Z')
+ k('M578 1029 Q614 1009 642 1031 Q670 1050 635 1089 Q606 1058 602 1047 Q595 1036 578 1029 Z',
+  'M764 998 Q771 954 813 978 Q844 1004 807 1019 Q790 1017 783 1011 Q775 1003 764 998 Z',KNOT,4.2)
+def tape(v,u,near):
+ # Two braid centres carried on one tangent. The turn of the neck
+ # compresses the band on the far shoulder, not the gap between the two.
+ if near:
+  a=[(199,724),(219,702),(238,690),(286,687),(371,688),(392,700),(435,786),(471,858),(505,911),(603,992)]
+  b=[(262,1039),(289,1018),(325,1001),(344,996),(424,864),(493,758),(610,842),(667,883),(694,912),(755,936)]
+ else:
+  a=[(872,712),(849,816),(792,890),(729,922),(694,942),(655,964),(627,989)]
+  b=[(762,843),(783,850),(805,870),(793,907),(790,923),(784,942),(780,958)]
+ pts=lerp(np.array(a,dtype=float),np.array(b,dtype=float),u)
+ t=np.arange(20)[:,None]/20.
+ basis=np.hstack([(1-t)**3,3*(1-t)**2*t,3*t*t*(1-t),t**3])
+ pts=np.vstack([basis@pts[j:j+4,:]for j in range(0,len(a)-1,3)]+[pts[-1]])
+ tangent=np.gradient(pts,axis=0)
+ normal=tangent[:,::-1]*[1.,-1.]
+ normal/=np.maximum(1.e-6,np.linalg.norm(normal,axis=1,keepdims=True))
+ length=np.cumsum(np.linalg.norm(tangent,axis=1));length-=length[0]
+ length/=length[-1]
+ def band(cl,mid,thick):
+  dx=np.asarray(mid).reshape(-1,1);h=np.asarray(thick).reshape(-1,1)
+  aa=pts+normal*(dx+h);bb=pts+normal*(dx-h)
+  v.poly(np.vstack([aa,bb[::-1]]).tolist(),cl,close=True)
+ t0=(1.-np.exp(-length*12))
+ t1=(1.-np.exp(-(1.-length)*18))
+ if near:
+  band(PEN,0.,(35.+4.*t0)*(.06+.94*t0)*(.52+.48*t1))
+  width=lerp(6.71,5.69,u)
+  w=width*(.96+.042*t0)*(.13+.87*t1)
+  for i in (-1,1):band(IVORY,i*(10.7-1.*u)*(.49+.51*t1),w*(.27+.73*t0))
+ else:
+  band(PEN,0.,(28.5-1.7*u)*(.53+.47*t0)*(.63+.37*t1))
+  for i in (-1,1):band(IVORY,i*(11.-2.68*u)*(.57+.43*t1),(7.02-2.*u)*(.48+.52*t0)*(.23+.76*t1))
+def collar(v,t):
+ u=sc(t)
+ k=layer(v,u)
+ # Support the whole sleeve and forearm until they pass below the view.
+ k('M181 855 Q71 980 77 1027 Q84 1058 151 1106 L867 1188 Q830 1082 865 1037 Q927 1014 922 987 Q918 945 900 891 Q1006 770 896 715 Q823 694 696 689 L482 678 Q227 652 181 855 Z',
+  'M348 959 Q271 1107 268 1136 Q253 1187 326 1190 L919 1190 Q905 1094 879 1033 Q878 1014 867 987 Q850 942 816 903 Q832 888 801 878 Q759 858 685 834 L500 801 Q425 851 348 959 Z',IVORY,4.)
+ # Back square and the far ridge of the sailor collar.
+ k('M57 931 Q136 815 174 745 Q226 658 303 685 L491 684 Q519 780 607 1015 Q659 898 693 740 L684 689 C831 729 889 690 919 733 Q875 881 730 953 Q686 972 643 1067 L561 1050 Q468 997 398 825 Q338 836 263 783 Q207 905 57 931 Z',
+  'M239 1084 Q302 914 393 829 Q411 772 445 769 L500 770 Q597 765 720 907 Q686 857 682 831 L691 809 C813 859 860 855 833 914 Q813 974 793 1004 Q776 1015 761 1022 L719 1001 Q657 947 598 866 Q480 788 374 1014 Q314 1072 239 1084 Z')
+ # Finish the top fold behind both neck and braids with no floating contour.
+ k('M251 684 C312 667 382 692 493 684 Q551 819 600 993 L492 917 Q396 702 251 684 Z',
+   'M301 986 C370 886 399 731 508 782 Q598 788 726 922 L681 894 Q444 720 301 986 Z')
+ k('M690 696 Q803 701 882 709 L872 752 Q808 758 671 794 Z',
+   'M686 807 Q774 843 808 859 L811 901 Q781 926 718 896 Z')
+ tape(v,u,False)
+ # Neck is one shape from below the ears to behind the breast patch.
+ k('M476 608 L708 636 Q689 713 687 754 Q718 783 668 917 L613 1023 Q566 923 542 840 Q514 743 504 708 Z',
+  'M509 624 L717 677 Q699 751 689 808 Q674 847 679 889 L686 900 Q621 850 555 821 Q511 807 494 782 Z',BONE,4.)
+ k('M507 708 Q610 783 690 725 Q644 784 612 775 Q564 753 507 708 Z',
+  'M504 703 Q606 777 692 717 Q646 774 621 773 Q574 749 504 703 Z',EDGE)
+ k('M545 834 L589 868 L545 844 Z','M504 729 L541 750 L503 738 Z')
+ k('M688 751 Q652 822 619 876 Q633 865 688 765 Z','M703 735 Q678 821 680 863 Q678 855 707 729 Z')
+ k('M692 841 Q661 857 642 872 Q663 861 691 850 Z','M687 807 Q673 833 679 862 Q680 831 687 821 Z')
+ k('M566 902 Q618 886 669 915 L661 922 Q611 895 569 910 Z',
+  'M646 863 Q660 867 677 879 L679 883 Q661 873 647 865 Z')
+ # The large near sleeve. Left outside, the front seam and the inside.
+ k('M87 1005 C105 939 150 907 165 848 C164 743 200 699 247 700 C325 704 387 801 410 935 Q400 1053 367 1148 L135 1118 Q50 1047 87 1005 Z',
+  'M309 1117 C334 1073 373 1012 411 959 C475 842 520 822 572 851 C640 878 681 942 698 1048 Q704 1081 701 1153 L403 1166 Q348 1163 309 1117 Z',IVORY,4.,sway=7.)
+ k('M144 913 Q195 811 205 774 Q195 833 168 871 L214 830 Q182 875 144 913 Z',
+  'M373 1087 Q412 978 453 933 Q427 1040 427 1099 L430 993 Q405 1004 373 1087 Z')
+ k('M93 995 C173 939 244 914 305 971 Q351 1011 389 1114',
+  'M414 1142 C452 1004 517 872 552 879 Q586 877 638 991',None,5.52)
+ k('M94 988 C179 935 237 912 289 962 Q249 919 94 1001 Z',
+  'M463 1008 C511 911 549 833 596 901 Q541 831 463 1009 Z',strength=1.-S(u,.031,.27))
+ k('M280 964 Q297 980 303 1015 Q301 976 280 964 Z',
+  'M549 879 Q581 872 638 993 Q602 885 549 879 Z',strength=S(u,.4,.9))
+ k('M87 1024 Q158 974 252 1039 Q307 1056 376 1128 L173 1129 L166 1016 L150 1089 Q86 1051 87 1024 Z',
+  'M366 1162 Q446 1108 523 1134 Q566 1154 632 1190 L504 1195 L482 1141 L450 1194 Q389 1188 366 1162 Z')
+ k('M370 915 Q408 957 395 1064 Q395 992 370 915 Z',
+  'M569 884 Q611 903 676 1004 Q640 960 617 941 Z')
+ k('M324 742 Q344 759 416 935 Q411 864 402 806 Z',
+  'M561 878 Q588 877 641 1003 Q610 915 597 901 Z')
+ k('M172 758 C206 681 276 675 332 751 Q353 774 392 847 Q416 896 411 974 Q407 886 362 838 C269 720 253 749 235 733 Q205 716 172 758 Z',
+  'M240 1080 C322 988 440 844 491 835 Q610 802 675 981 Q661 940 638 890 Q601 853 537 844 C442 835 380 1034 325 1098 Q285 1117 240 1080 Z')
+ k('M386 715 Q418 751 451 898 Q466 984 410 1053 Q454 935 435 863 Q413 849 386 715 Z',
+  'M565 876 Q638 923 675 1049 Q685 1073 693 1090 Q653 1022 613 955 Q600 911 565 876 Z')
+ # Clean underlap stays below the two bands at all shoulder elevations.
+ k('M147 812 Q196 672 267 682 L305 701 L179 758 Z',
+   'M241 1082 Q294 929 436 810 L455 848 L371 995 Z')
+ k('M321 681 C388 682 437 747 461 808 Q540 945 612 1000 L606 1032 Q516 939 425 827 Q385 734 321 681 Z',
+   'M288 1029 C393 951 485 710 617 848 Q669 898 762 940 L768 975 Q595 838 535 832 Q445 825 288 1029 Z')
+ tape(v,u,True)
+ # Far folds.
+ k('M752 997 Q844 954 908 828 Q879 907 770 996 L747 1102 L740 1108 Z',
+  'M797 951 Q828 917 828 914 Q821 953 804 958 L796 1001 L783 1003 Z')
+ k('M754 1086 Q869 993 909 919 Q857 993 846 1075 Q812 1100 754 1086 Z',
+  'M706 1061 Q732 1023 751 1010 Q750 1027 786 1080 Q788 1085 706 1061 Z')
+ k('M783 1075 Q857 1006 882 957 L844 1074 Z',
+  'M707 1050 Q734 1026 754 1016 L795 1087 Z',IVORY)
+ k('M576 965 L606 989 L612 1009 L648 971 L645 1037 L600 1022 Z',
+   'M705 910 L752 932 L775 953 L789 936 L780 976 L746 950 Z')
+ k('M451 881 Q524 967 614 1027 Q685 980 790 926 C754 1047 711 1077 618 1051 Q451 1083 451 875 Z',
+  'M650 904 Q736 931 779 966 Q807 953 820 937 C815 986 803 1007 782 1008 Q665 994 650 904 Z',KNOT,5.)
+ k('M484 921 Q543 1018 581 1030 Q518 1015 484 921 Z','M671 949 Q727 980 777 989 Q695 993 671 949 Z')
+ k('M555 980 Q574 1011 588 1027 L578 1028 Z','M726 940 Q757 970 776 972 L773 985 Z')
+ k('M643 1033 Q676 1022 716 1001 Q666 1045 651 1046 Z','M796 991 Q810 966 814 953 Q811 977 796 995 Z')
+ bow(v,u,t)
+
+def camera(t,b):
+ d,q=shot.dolly(t,b)
+ p=res(t,CUT,191.076)if b else res(t,188.063,CUT)
+ seam=complex(532+20*p if b else 602+31*p,1146)
+ deg=1.6-1.4*ease(p) if b else -3.+4.*ease(p)
+ h=1109+59*p if b else 1096+30*p
+ return d+q*seam,h*q*turn(deg)
+def relative(t,b):
+ a,q=camera(t,b)
+ c,r=camera((189.583333,189.6)[b],b)
+ return a-c*q/r,q/r
+def stamp(t,b):
+ if b:
+  k=res(t,NEXT,LAST)
+  return lerp(189.614,LAST,k)+.051*k*(1.-k)
+ k=res(t,FIRST,OPEN)
+ return lerp(FIRST,189.561,k)-.058*k*(1.-k)
+def penclip(v,p):
+ v.clipshape(line(*ops(p)))
+def headink(v,t,b):
+ d,q=relative(t,b)
+ with v.at(*xy(-d/q),1./abs(q),-degrees(phase(q))):
+  shot.girl(Paper(v.c,t,v.k),t,b)
+def far(v,t,b):
+ # Hold the native open eyes until they close. The lower tresses are
+ # independent of the hand so that nothing is erased as the fingers drop.
+ if b:
+  with v.at():
+   penclip(v,'M6 -34 L1310 -34 L1310 782 L939 755 L708 769 L705 737 L678 752 L636 777 L574 753 L507 723 L500 775 L484 763 L282 780 L6 784 Z')
+   headink(v,t,1)
+ else:
+  with v.at():
+   penclip(v,'M0 -6 L1374 -6 L1374 689 L894 684 L811 689 L769 697 L719 740 L694 732 L683 747 Q663 786 616 770 L507 721 L454 710 L383 696 L340 522 L276 489 L209 505 L177 557 L0 546 Z')
+   headink(v,t,0)
+  # Back of the hair freed by the fingers of the near hand.
+  k=layer(v,0.)
+  def f(p,c=PEN):v.path(line(*ops(p)),c)
+  f('M165 525 Q61 561 113 611 Q49 578 157 510 L228 486 Q282 478 340 481 Q362 551 358 590 Q343 627 394 648 Q422 670 463 642 Q470 687 499 697 Q443 744 374 696 C319 710 282 667 302 615 C270 636 275 668 298 694 Q249 682 259 578 C173 699 236 739 275 671 Q236 729 190 672 Q152 623 199 551 C168 603 109 648 155 673 C112 663 129 621 189 560 L195 514 Q151 540 180 576 Q149 561 176 524 Z')
+  f('M243 615 Q267 547 324 500 Q286 554 243 615 Z',BONE)
+  f('M311 604 Q313 566 356 528 Q323 564 311 604 Z',BONE)
+  f('M329 604 Q312 665 367 692 Q312 670 329 604 Z',BONE)
+  f('M388 653 Q394 678 422 688 Q380 696 388 653 Z',BONE)
+  f('M364 620 Q338 666 387 703 Q350 652 364 620 Z',BONE)
+  f('M328 508 Q366 512 334 563 Q349 529 376 505 Z')
+  f('M243 516 C258 490 304 490 324 455 Q298 501 243 516 Z',BONE)
+def broad(v,t):
+ # The near arm drops in an arc. Its elbow stays below the camera.
+ if t>189.795:return
+ h=res(t,189.33,189.731)
+ u=sc(h)
+ fan=sc(res(t,189.325,189.624))
+ x=299.+82.*u-48.*sin(pi*h)**2
+ y=833.+653.*u+12.*sin(pi*h)
+ with v.at(x,y,1.-.061*sin(pi*h),11.*u-8.*sin(pi*h)):
+  v.c.translate(-299.,-833.)
+  sign(v,fan)
+def head(v,t,b):
+ if t<OPEN or t>NEXT:far(v,stamp(t,b),b)
+ else:
+  from sunblink import portrait
+  portrait(v,res(t,OPEN,NEXT))
+def setpose(v,t):
+ b=t>=CUT
+ from i_close import borderframe
+ p=res(t,188.063,CUT);a=res(t,CUT,191.076)
+ v.all(C)
+ col=mix(P,0xFFFFE5AF,S(t,189.317,CUT))
+ blue=mix(0xFFD6E6F6,L,S(t,CUT,189.826))
+ r=429.+32.*p+8.*a
+ # The last ray of sun warms the paper as it turns cornflower.
+ fade=S(t,189.357,189.825)
+ colour=mix(mix(col,0xfffeecce,S(fade,.0,.49)),blue,S(fade,.392,.989))
+ v.dot(657.-8.*p-12.*ease(a),537.-p,r,colour)
+ borderframe(v,7)
+ d,q=relative(t,b)
+ f=S(t,FIRST,OPEN)if not b else 1.-S(t,NEXT,LAST)
+ q=lerp(q,1.+0.j,f);d*=1.-f
+ with v.at(*xy(d),abs(q),degrees(phase(q))):
+  collar(v,res(t,FIRST,LAST))
+  # Let an inbetween occupy only the interval where both eyes are shut.
+  head(v,t,b)
+  broad(v,t)
+ shot.lyric(v,t,b)
+ shot.pin(v,t)
+def install():
+ if getattr(shot,'_hands',False):return
+ shot._hands=True
+ core=shot.pose
+ def setup(v,t,b):
+  if t<FIRST or t>LAST:return core(v,t,b)
+  return setpose(v,t)
+ shot.pose=setup

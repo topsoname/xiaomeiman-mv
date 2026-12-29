@@ -1,0 +1,29 @@
+# Generated media and local audio
+/build/
+/dist/
+*.mp3
+*.mp4
+*.mov
+*.m4a
+*.mkv
+*.flac
+*.aac
+*.wav
+!/audio/clips/*.wav
+
+# Local configuration and caches
+.env
+.env.*
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.cache/
+.expose-*/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini

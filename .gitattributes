@@ -1,0 +1,16 @@
+* text=auto eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.csv text eol=lf
+*.sha256 text eol=lf
+*.jpg binary
+*.png binary
+*.wav binary
+*.zip binary
+*.npy binary
+*.npz binary
+*.ttf binary
+# Preserve hashes for original Blender projection tables and timed assets.
+renderer/lagoon26/blender/*.json -text
+renderer/snapshots/r24m/score.txt -text
+renderer/snapshots/r24m/type/*.txt -text
