@@ -84,3 +84,7 @@ python render.py --movie --resume --width 3840 --audio build/mix.wav --out build
 | [assets.sha256](../assets.sha256) | 渲染素材和音效的原始校验值 |
 
 `python render.py --check` 用于检查原始下载是否完整。修改时间线、声音或原画后，原始校验值会发生变化，不影响单独渲染。可用 `python renderer/lagoon26/laterprint104.py` 按播放顺序校验相片。影片下载的校验值见 [Release 的 SHA256SUMS](https://github.com/topsoname/xiaomeiman-mv/releases/download/v1.0.0/SHA256SUMS)。
+
+## 检查时间线
+
+`python -m unittest discover -s tests` 用于检查章节顺序、帧区间和声音裁切。60 fps 下每帧的时长不是整数微秒。合片时先把每个剪辑点换算成距片头的微秒数，再用相邻剪辑点相减得到片段时长，避免几百次取整叠加。

@@ -163,10 +163,14 @@ def metadata(start, stop):
 
 def concatenate(parts, first, stop, audio, target, tmp):
     # The file names are numeric and relative to this private temporary folder.
-    # Keeping the exact duration avoids a 1 ms error per exposure range.
+    # FFmpeg reads ffconcat durations in whole microseconds. Subtract rounded
+    # boundaries so the 1/3 microsecond fractions cancel over all 485 cuts.
+    def boundary(frame_number):
+        return round((frame_number - first) * 1_000_000 / FPS)
+
     order = tmp / "parts.ffconcat"
     order.write_text("ffconcat version 1.0\n" + "".join(
-        f"file '{path.name}'\nduration {(b - a) / FPS:.9f}\n"
+        f"file '{path.name}'\nduration {(boundary(b) - boundary(a)) / 1_000_000:.6f}\n"
         for a, b, path in parts), encoding="ascii", newline="\n")
     meta = tmp / "chapters.txt"
     meta.write_text(metadata(first, stop), encoding="utf-8", newline="\n")
